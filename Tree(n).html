@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Tree(3)</title>
+    <style>
+      h1 {
+        text-align: center;
+      }
+      h2 {
+        text-align: center;
+      }
+      h3 {
+        text-align: center;
+      }
+      label {
+        display: block;
+        text-align: center;
+      }
+      #answer {
+        display: block;
+        margin: 10px auto;
+        width: 100px;
+        padding: 10px;
+        border: 2px solid gray;
+        border-radius: 6px;
+      }
+      #answer.correct {
+        background-color: #dcfce7;
+        border-color: green;
+      }
+      #answer.wrong {
+        background-color: #fee2e2;
+        border-color: red;
+      }
+      #tree-question button[type="submit"] {
+        display: block;
+        margin: 10px auto;
+      }
+      p {
+        text-align: center;
+      }
+      .tree-image {
+        width: 300px;
+        height: 300px;
+        object-fit: contain;
+      }
+      details {
+        width: 320px;
+        margin: 12px auto;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      #answer-explanation {
+        width: fit-content;
+        max-width: 95%;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .sequence {
+        display:flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 28px 0;
+      }
+
+      .tree-card {
+        margin: 0;
+        padding: 16px;
+        border: 1px solid #dce4d9;
+        border-radius: 12px;
+        background-color: white;
+        width: 250px;
+        flex-shrink: 0;
+      }
+
+      .move {
+        display: block;
+        color: #596c59;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .invalid {
+        color: red;
+      }
+
+      .tree-card .tree-image {
+        display: block;
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+      }
+    </style>
+    <style>
+    #number-task {
+      max-width: 1000px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    
+    #number-bank, #number-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .number-card, .number-slot {
+      box-sizing: border-box;
+      width: 140px;
+      min-height: 85px;
+      border: 2px solid #dce4d9;
+      border-radius: 12px;
+      background: white;
+    }
+
+    .number-card {
+      padding: 12px;
+      font: inherit;
+      cursor: grab;
+    }
+
+    .number-card.selected {
+      border-color: blue;
+      background: #eff6ff;
+    } 
+
+    .number-card:focus-visible, .number-slot:focus-visible {
+      outline: 3px solid blue;
+      outline-offset: 3px;
+    }
+
+    .number-slot {
+      display: grid;
+      place-items: center;
+      border-style: dashed;
+      cursor: pointer;
+    }
+
+    .number-slot .number-card {
+      width: 100%;
+    }
+
+    .number-slot.correct {
+      border: 2px solid green;
+      background: #dcfce7;
+    }
+
+    .number-slot.correct .number-card {
+      background: #dcfce7;
+      color: #14532d;
+      cursor: default;
+      opacity: 1;
+    }
+
+    .number-slot.wrong {
+      border-color: red;
+    }
+    </style>
+  </head>
+  <body>
+    <h1>The Tree Game</h1>
+    <details>
+      <summary>What is the Tree Game?</summary>
+      <p>The tree game is a mathematical game in which you try to build large trees.</p>
+    </details>
+    <details>
+      <summary>What are the rules?</summary>
+        <ol>
+          <li>A tree may not contain any previously played trees.</li>
+          <li>The x-th tree may contain at most x nodes.</li>
+          <li>Tree(n) is the biggest number of trees that can be built with n different colors.</li>
+        </ol>
+    </details>    
+  <h2>Now that the rules are set, let's play!</h2>
+  <p>We will start the game with <strong>Tree(1)</strong>.</p>
+    <div class="sequence">
+      <figure class="tree-card">
+        <span class="move">Move 01. Valid</span>
+        <img
+        class="tree-image"
+        src="images/Tree1.png"
+        >
+      </figure>
+      <figure class="tree-card">
+        <span class="move invalid">Move 02. Invalid</span>
+        <img
+        class="tree-image"
+        src="images/Tree1.2.png">
+      </figure>
+    </div>
+    
+  <p>A <strong>Tree(1)</strong> game always ends after 1 move, since the second tree is bound to contain the first.</p>
+  <p>This leaves us with the following result:</p>
+  <h3><strong>Tree(1)=1</strong></h3>
+  <p>Next we will play the game with <strong>Tree(2)</strong>.</p>
+  <div class="sequence">
+    <figure class="tree-card">
+      <span class="move">Move 01. Valid</span>
+      <img
+      class="tree-image"
+      src="images/Tree1.png"
+      >
+    </figure>
+    <figure class="tree-card">
+      <span class="move">Move 02. Valid</span>
+      <img
+      class="tree-image"
+      src="images/Tree2.1.png">
+    </figure>
+    <figure class="tree-card">
+      <span class="move invalid">Move 03. Invalid</span>
+      <img
+      class="tree-image"
+      src="images/Tree2.png"
+      >
+    </figure>
+  </div>
+  <p>It may look like Tree(2)=2, since you can't build a third tree that doesn't contain a previous one, but there is a longer way to play Tree(2).</p>
+  
+  <form id="tree-question">
+  <label for="answer">
+    How long is the longest Tree(2) game?
+  </label>
+
+  <input id="answer" type="number" min="1" step="1" required>
+  <button type="submit">Submit</button>
+
+  <p id="feedback" role="status"></p>
+</form>
+
+<details id="answer-explanation" hidden>
+  <summary>Show answer</summary>
+  <div class="sequence">
+    <figure class="tree-card">
+      <span class="move">Move 01. Valid</span>
+      <img
+      class="tree-image"
+      src="images/Tree1.png"
+      >
+    </figure>
+    <figure class="tree-card">
+      <span class="move">Move 02. Valid</span>
+      <img
+      class="tree-image"
+      src="images/Tree2.2.png"
+      >
+    </figure>
+    <figure class="tree-card">
+      <span class="move">Move 03. Valid</span>
+      <img
+      class="tree-image"
+      src="images/Tree2.1.png"
+      >
+    </figure>
+  </div>  
+  <p><strong>Tree(2) = 3</strong>.</p>  
+  <p>The longest game lasts exactly 3 trees.</p>
+  <p>The fourth tree would contain either the first or the third tree.</p>
+</details>
+  <div id="next-section" hidden>
+    <p>So:</p>
+    <p><strong>Tree(1)=1</strong></p>
+    <p><strong>Tree(2)=3</strong></p>
+    <p>Now the question arises: <strong>how big is Tree(3)?</strong></p>
+    <p>Let's try playing a game of <strong>Tree(3)</strong>.</p>
+    <div class="sequence">
+      <figure class="tree-card">
+        <span class="move">Move 01. Valid</span>
+        <img
+        class="tree-image"
+        src="images/Tree1.png"
+        >
+      </figure>
+      <figure class="tree-card">
+        <span class="move">Move 02. Valid</span>
+        <img
+        class="tree-image"
+        src="images/Tree2.2.png"
+        >
+      </figure>
+      <figure class="tree-card">
+        <span class="move">Move 03. Valid</span>
+        <img
+        class="tree-image"
+        src="images/Tree3.png"
+        >
+      </figure>
+      <figure class="tree-card">
+        <span class="move">Move 04. Valid</span>
+        <img
+        class="tree-image"
+        src="images/Tree3.2.png"
+        >
+      </figure>
+      <figure class="tree-card">
+        <span class="move">Move 05. Valid</span>
+        <img
+        class="tree-image"
+        src="images/Tree3.3.png"
+        >
+      </figure>
+      <figure class="tree-card">
+        <span class="move invalid">Move 06. Invalid</span>
+        <img
+        class="tree-image"
+        src="images/Tree3.4.png"        
+        >
+        <p>Even though this tree looks different, it contains the previous tree.</p>
+      </figure>
+    </div>
+    <p>Now you try!</p>
+    <p>How far can you get?</p>
+    <section id="number-task">
+      <h2> Tree(3)= ?</h2>
+      <p>Sort by size</p>
+      <div id="number-bank"></div>
+      <div id="number-slots"></div>
+      <button id="reset-numbers" type="button">Reset</button>
+      <button id="check-numbers" type="button">Check</button>
+      <p id="number-feedback">0/6 ✓</p>
+    </section>
+    <script>
+      const numberLabels = [
+        "1000!",
+        "2<sup>10000</sup>",
+        "Googolplex<br>10<sup>10<sup>100</sup></sup>",
+        "Skewes' number",
+        "Graham's number",
+        "Tree(3)"
+      ];
+
+      const numberBank = document.getElementById("number-bank");
+      const numberSlots = document.getElementById("number-slots");
+      const numberFeedback = document.getElementById("number-feedback");
+      const checkNumbers = document.getElementById("check-numbers");
+      let selectedNumber = null;
+
+      function selectNumber(card) {
+        if (selectedNumber) {
+          selectedNumber.classList.remove("selected");
+        }
+        selectedNumber = card;
+        if (card) {
+          card.classList.add("selected");
+        }
+      }
+
+      function placeNumber(slot) {
+        if (selectedNumber === null) {
+          return;
+        }
+        if (slot.classList.contains("correct")) {
+          return;
+        }
+
+        const card = selectedNumber;
+        const previousSlot = card.closest(".number-slot");
+        const displacedCard = slot.querySelector(".number-card");
+
+        if (displacedCard === card) {
+          return;
+        }
+        if (displacedCard) {
+          if (previousSlot) {
+            previousSlot.append(displacedCard);
+          } else {
+            numberBank.append(displacedCard);
+          }
+        }
+
+        slot.append(card);
+        slot.classList.remove("wrong");
+        if (previousSlot) {
+          previousSlot.classList.remove("wrong");
+        }
+        selectNumber(null);
+        card.focus();
+      }
+
+      function startNumberTask() {
+        selectNumber(null);
+        numberBank.replaceChildren();
+        numberSlots.replaceChildren();
+        checkNumbers.disabled = false;
+        numberFeedback.textContent = "0 / 6 ✓";
+        const order = [];
+        for (let i = 0; i < numberLabels.length; i++) {
+          order.push(i);
+        }
+
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const savedNumber = order[i];
+          order[i] = order[j];
+          order[j] = savedNumber;
+        }
+
+        for (let i = 0; i < order.length; i++) {
+          const rank = order[i];
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "number-card";
+          card.dataset.rank = rank;
+          card.innerHTML = numberLabels[rank];
+          card.draggable = true;
+          card.addEventListener("click", function (event) {
+            event.stopPropagation();
+            const slot = card.closest(".number-slot");
+            if (selectedNumber && selectedNumber !== card && slot) {
+              placeNumber(slot);
+            } else if (selectedNumber === card) {
+              selectNumber(null);
+            } else {
+              selectNumber(card);
+            }
+          });
+          card.addEventListener("dragstart", function (event) {
+            selectNumber(card);
+            event.dataTransfer.setData("text/plain", String(rank));
+            event.dataTransfer.effectAllowed = "move";
+          });
+          card.addEventListener("dragend", function () {
+            selectNumber(null);
+          });
+          numberBank.append(card);
+        }
+
+        for (let rank = 0; rank < numberLabels.length; rank++) {
+          const slot = document.createElement("div");
+          slot.className = "number-slot";
+          slot.dataset.rank = rank;
+          slot.tabIndex = 0;
+          const position = document.createElement("span");
+          position.textContent = rank + 1;
+          slot.append(position);
+          slot.addEventListener("dragover", function (event) {
+            if (selectedNumber && !slot.classList.contains("correct")) {
+              event.preventDefault();
+            }
+          });
+          slot.addEventListener("drop", function (event) {
+            event.preventDefault();
+            placeNumber(slot);
+          });
+          slot.addEventListener("click", function () {
+            placeNumber(slot);
+          });
+          slot.addEventListener("keydown", function (event) {
+            if (event.target === slot && (event.key === "Enter" || event.key === " ")) {
+              event.preventDefault();
+              placeNumber(slot);
+            }
+          });
+          numberSlots.append(slot);
+        }
+      }
+
+      checkNumbers.addEventListener("click", function () {
+        selectNumber(null);
+        let correctCount = 0;
+        for (let i = 0; i < numberSlots.children.length; i++) {
+          const slot = numberSlots.children[i];
+          const card = slot.querySelector(".number-card");
+          slot.classList.remove("wrong");
+
+          if (card === null) {
+            continue;
+          }
+
+          if (card.dataset.rank === slot.dataset.rank) {
+            slot.classList.add("correct");
+            correctCount++;
+            card.disabled = true;
+            card.draggable = false;
+          } else {
+            slot.classList.add("wrong");
+          }
+        }
+        numberFeedback.textContent = correctCount + " / " + numberLabels.length + " ✓";
+        checkNumbers.disabled = correctCount === numberLabels.length;
+      });
+
+      document.getElementById("reset-numbers").addEventListener("click", startNumberTask);
+      startNumberTask();
+      </script>
+    <p>Now you may ask yourself: is Tree(3) infinite? No, but how do we know that when we don't know the exact number?</p>
+    <p>The real proof is a bit complicated, which is why I will try to give a simpler explanation. Imagine a labyrinth. No matter how big it is or how far you continue on the wrong path, it will ultimately lead to a dead end. The same concept can be applied to our game of Tree(3). Tree(3) grows unimaginably large, yet it doesn't reach infinity, since, like in my example with the labyrinth, a dead end is guaranteed.</p>
+  </div>
+  <script>
+    const question = document.getElementById("tree-question");
+    const answer = document.getElementById("answer");
+    const feedback = document.getElementById("feedback");
+    const explanation = document.getElementById("answer-explanation");
+
+    question.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const isCorrect = answer.valueAsNumber === 3;
+
+      answer.classList.toggle("correct", isCorrect);
+      answer.classList.toggle("wrong", !isCorrect);
+
+      feedback.textContent = isCorrect
+        ? "Correct!"
+        : "Not quite. Try again!";
+
+      explanation.hidden = false;
+      explanation.open = false;
+      document.getElementById("next-section").hidden = !isCorrect;
+    });
+
+    answer.addEventListener("input", function () {
+      answer.classList.remove("correct", "wrong");
+      feedback.textContent = "";
+    });
+  </script>
+  </body>
+  </html>
